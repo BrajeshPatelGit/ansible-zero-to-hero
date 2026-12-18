@@ -1,0 +1,14 @@
+---
+- hosts: web1  # target host group defined in inventory
+  tasks:
+    - name: Find files
+      find:
+        paths: /opt/data  # directory to search in
+        recurse: yes      # search subdirectories recursively
+        age: 2m           # match files older than 2 minutes
+        size: 1m          # match files >= 1 megabyte
+      register: file      # store find results in 'file' variable
+
+    - name: Copy files
+      command: "cp {{ item.path }} /opt"  # copy each found file to /opt
+      with_items: "{{ file.files }}"      # iterate over list of matched files

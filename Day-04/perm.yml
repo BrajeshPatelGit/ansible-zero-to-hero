@@ -1,0 +1,10 @@
+---
+- name: Create file with permissions on lamp-web
+  hosts: lamp-web
+  become: true
+  tasks:
+    - name: Create /opt/data/perm.txt with 0640 permissions
+      file:
+        path: /opt/data/perm.txt
+        state: touch
+        mode: "0640"

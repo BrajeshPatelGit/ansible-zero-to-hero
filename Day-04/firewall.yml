@@ -1,0 +1,15 @@
+---
+- name: Install and enable firewalld on lamb-db
+  hosts: lamb-db
+  become: true
+  tasks:
+    - name: Install firewalld
+      yum:
+        name: firewalld
+        state: present
+
+    - name: Start and enable firewalld
+      service:
+        name: firewalld
+        state: started
+        enabled: true

@@ -1,0 +1,27 @@
+---
+- name: Install httpd on web1
+  hosts: web1
+  become: true
+  tasks:
+    - name: Install httpd
+      yum:
+        name: httpd
+        state: present
+
+    - name: Enable httpd to start on boot
+      service:
+        name: httpd
+        enabled: true
+
+    - name: Change httpd port from 80 to 8080
+      replace:
+        path: /etc/httpd/conf/httpd.conf
+        regexp: 'Listen 80'
+        replace: 'Listen 8080'
+      notify: Restart httpd
+
+  handlers:
+    - name: Restart httpd
+      service:
+        name: httpd
+        state: restarted

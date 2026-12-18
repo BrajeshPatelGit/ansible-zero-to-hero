@@ -3,10 +3,14 @@
   become: true
   tasks:
     - name: Install apache httpd
-      ansible.builtin.apt:
-        name: apache2
+      ansible.builtin.yum:
+        name: httpd
         state: present
-        update_cache: yes
+    - name: Start and enable httpd service
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
     - name: Copy file with owner and permissions
       ansible.builtin.copy:
         src: index.html

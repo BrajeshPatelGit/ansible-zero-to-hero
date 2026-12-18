@@ -1,0 +1,12 @@
+---
+- hosts: web1
+  tasks:
+    - name: Add content block to index.html
+      blockinfile:
+        path: /var/www/html/index.html
+        owner: apache
+        group: apache
+        insertbefore: BOF
+        block: |
+          Welcome to KodeKloud!
+          This is Ansible Lab.
