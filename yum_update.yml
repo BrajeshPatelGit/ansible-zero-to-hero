@@ -1,0 +1,15 @@
+---
+- name: Add yum update cron job
+  hosts: node00
+  tasks:
+    - name: yum update
+      cron:
+        name: "yum update"
+        minute: "5"
+        hour: "8"
+        day: "*"
+        month: "*"
+        weekday: "0"
+        user: root
+        job: "yum -y update"
+        cron_file: ansible_yum

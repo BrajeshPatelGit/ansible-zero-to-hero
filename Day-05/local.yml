@@ -1,0 +1,8 @@
+---
+- name: Extract local.zip on web1
+  hosts: web1
+  tasks:
+    - name: Unarchive local.zip to /tmp
+      ansible.builtin.unarchive:
+        src: local.zip
+        dest: /tmp

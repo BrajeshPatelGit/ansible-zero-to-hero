@@ -1,0 +1,9 @@
+---
+- name: Create zip archive of /opt directory
+  hosts: web1
+  tasks:
+    - name: Zip /opt directory to /root/opt.zip
+      community.general.archive:
+        path: /opt
+        dest: /root/opt.zip
+        format: zip

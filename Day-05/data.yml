@@ -1,0 +1,10 @@
+---
+- name: Extract data.tar.gz on web1 and remove archive
+  hosts: web1
+  tasks:
+    - name: Unarchive data.tar.gz to /srv and remove archive
+      ansible.builtin.unarchive:
+        src: /root/data.tar.gz
+        dest: /srv
+        remote_src: yes
+        remove: yes

@@ -1,0 +1,9 @@
+---
+- name: Add cron job to cleanup /tmp on reboot
+  hosts: node00
+  tasks:
+    - name: cleanup
+      cron:
+        name: "cleanup"
+        special_time: reboot
+        job: "rm -rf /tmp/*"

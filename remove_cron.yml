@@ -1,0 +1,8 @@
+---
+- name: Remove old cron job
+  hosts: node00
+  tasks:
+    - name: Remove Check Memory cron
+      cron:
+        name: "Check Memory"
+        state: absent

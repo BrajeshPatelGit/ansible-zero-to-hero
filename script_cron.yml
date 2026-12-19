@@ -1,0 +1,13 @@
+---
+- name: Add cron job to check free memory
+  hosts: node00
+  tasks:
+    - name: Free Memory Check
+      cron:
+        name: "Free Memory Check"
+        minute: "0"
+        hour: "*/2"
+        day: "*"
+        month: "*"
+        weekday: "*"
+        job: "sh /root/free.sh"

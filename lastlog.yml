@@ -1,0 +1,13 @@
+---
+- name: Add cron job to clear lastlog
+  hosts: node00
+  tasks:
+    - name: Clear Lastlog
+      cron:
+        name: "Clear Lastlog"
+        minute: "0"
+        hour: "0"
+        day: "*"
+        month: "*"
+        weekday: "*"
+        job: 'echo "" > /var/log/lastlog'

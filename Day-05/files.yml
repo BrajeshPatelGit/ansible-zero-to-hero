@@ -1,0 +1,12 @@
+---
+- name: Create bz2 archive of files on web1
+  hosts: web1
+  tasks:
+    - name: Create files.tar.bz2 archive
+      ansible.builtin.archive:
+        path:
+          - /root/file1.txt
+          - /usr/local/share/file2.txt
+          - /var/log/lastlog
+        dest: /root/files.tar.bz2
+        format: bz2

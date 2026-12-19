@@ -1,0 +1,9 @@
+---
+- name: Download and extract zip archive on web1
+  hosts: web1
+  tasks:
+    - name: Download and extract master.zip to /root
+      ansible.builtin.unarchive:
+        src: https://github.com/kodekloudhub/Hello-World/archive/master.zip
+        dest: /root
+        remote_src: yes

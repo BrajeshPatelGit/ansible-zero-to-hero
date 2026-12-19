@@ -1,0 +1,28 @@
+---
+- name: Setup nginx on web1
+  hosts: web1
+  tasks:
+    - name: Install and enable nginx
+      ansible.builtin.package:
+        name: nginx
+        state: present
+      notify: Start nginx
+
+    - name: Extract nginx.zip
+      ansible.builtin.unarchive:
+        src: /root/nginx.zip
+        dest: /usr/share/nginx/html
+        remote_src: yes
+
+    - name: Update index.html content
+      ansible.builtin.replace:
+        path: /usr/share/nginx/html/index.html
+        regexp: 'This is sample html code'
+        replace: 'This is KodeKloud Ansible lab'
+
+  handlers:
+    - name: Start nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
