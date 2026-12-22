@@ -1,0 +1,15 @@
+---
+- hosts: all
+  tasks:
+    - name: Install and start httpd on CentOS
+      block:
+        - name: Install httpd
+          yum:
+            name: httpd
+            state: present
+
+        - name: Start httpd service
+          service:
+            name: httpd
+            state: started
+      when: ansible_facts['distribution'] == "CentOS"

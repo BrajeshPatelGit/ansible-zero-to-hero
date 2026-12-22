@@ -1,0 +1,15 @@
+---
+- name: Remove admin user
+  hosts: all
+  become: true
+  tasks:
+    - name: Remove user admin
+      ansible.builtin.user:
+        name: admin
+        state: absent
+        remove: true
+
+    - name: Remove group admin
+      ansible.builtin.group:
+        name: admin
+        state: absent

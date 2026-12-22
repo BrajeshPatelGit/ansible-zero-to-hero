@@ -1,0 +1,17 @@
+---
+- name: Jinja2 print names demo
+  hosts: localhost
+  vars:
+    names:
+      - Alpha
+      - Beta
+      - Charlie
+      - Delta
+      - Echo
+  tasks:
+    - name: Print each name on a new line
+      debug:
+        msg: |
+          {% for name in names %}
+          {{ name }}
+          {% endfor %}

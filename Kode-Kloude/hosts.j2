@@ -1,0 +1,5 @@
+{% for host in hosts %}
+{% if host.name.startswith('web') %}
+{{ host.name }} {{ host.ip_address }}
+{% endif %}
+{% endfor %}

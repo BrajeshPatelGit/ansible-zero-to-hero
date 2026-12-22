@@ -1,0 +1,17 @@
+---
+- name: Jinja2 command - nameserver output
+  hosts: localhost
+  vars:
+    name_servers:
+      - "10.1.1.5"
+      - "10.1.1.6"
+      - "10.1.1.8"
+      - "10.8.8.1"
+      - "8.8.8.8"
+  tasks:
+    - name: Print nameserver entries
+      debug:
+        msg: |
+          {% for name_server in name_servers %}
+          nameserver {{ name_server }}
+          {% endfor %}

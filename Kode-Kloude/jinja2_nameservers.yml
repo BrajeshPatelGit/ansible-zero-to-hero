@@ -1,0 +1,15 @@
+---
+- name: Jinja2 blocks - generate resolv.conf
+  hosts: localhost
+  vars:
+    name_servers:
+      - "10.1.1.5"
+      - "10.1.1.6"
+      - "10.1.1.8"
+      - "10.8.8.1"
+      - "8.8.8.8"
+  tasks:
+    - name: Generate resolv.conf from template
+      template:
+        src: resolv.conf.j2
+        dest: /tmp/resolv.conf

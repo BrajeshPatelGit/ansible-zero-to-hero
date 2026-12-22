@@ -1,0 +1,19 @@
+The name is {{ name }}
+The name is {{ name | upper }}
+
+source data is: 
+
+{
+  "words": [
+    "we",
+    "are",
+    "meant",
+    "to",
+    "be",
+    "together"
+  ]
+}
+
+the output will be:
+
+we are meant to be together

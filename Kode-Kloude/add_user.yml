@@ -1,0 +1,11 @@
+---
+- name: Add contractor user
+  hosts: all
+  gather_facts: no
+  become: true
+  tasks:
+    - name: Create user neymarsabin
+      ansible.builtin.user:
+        name: neymarsabin
+        state: present
+        expires: 1704067199

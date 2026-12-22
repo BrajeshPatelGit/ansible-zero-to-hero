@@ -1,0 +1,15 @@
+---
+- name: Jinja2 join filter demo
+  hosts: localhost
+  vars:
+    words:
+      - "we"
+      - "are"
+      - "meant"
+      - "to"
+      - "be"
+      - "together"
+  tasks:
+    - name: Print joined sentence
+      debug:
+        msg: "{{ words | join(' ') | title }}"

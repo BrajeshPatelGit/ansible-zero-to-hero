@@ -1,0 +1,16 @@
+---
+- name: Create admin user
+  hosts: all
+  become: true
+  tasks:
+    - name: Create group admin
+      ansible.builtin.group:
+        name: admin
+        state: present
+
+    - name: Create user admin
+      ansible.builtin.user:
+        name: admin
+        uid: 2048
+        group: admin
+        state: present

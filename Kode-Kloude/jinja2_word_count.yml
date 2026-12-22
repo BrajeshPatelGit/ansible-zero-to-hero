@@ -1,0 +1,9 @@
+---
+- name: Jinja2 word count demo
+  hosts: localhost
+  vars:
+    words: "Everyone was busy, so I went to the movie alone. I was very proud of my nickname throughout high school but today- I couldn't be any different to what my nickname was. Wow, does that work? She works two jobs to make ends meet; at least, that was her reason for not having time to join us."
+  tasks:
+    - name: Print word count
+      debug:
+        msg: "{{ words | wordcount }}"
