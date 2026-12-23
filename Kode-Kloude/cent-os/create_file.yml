@@ -1,0 +1,8 @@
+---
+- name: Create t1.txt on controller
+  hosts: all 
+  tasks:
+    - name: Create t1.txt
+      ansible.builtin.copy:
+        content: "this is test file"
+        dest: /home/bpatel/t1.txt

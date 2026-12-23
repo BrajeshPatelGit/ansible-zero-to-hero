@@ -1,0 +1,4 @@
+[nodes]
+controller ansible_host=192.168.1.24 ansible_user=bpatel ansible_password=zxcvb
+target11 ansible_host=192.168.1.25 ansible_user=bpatel ansible_password=zxcvb
+target22 ansible_host=192.168.1.26 ansible_user=bpatel ansible_password=zxcvb

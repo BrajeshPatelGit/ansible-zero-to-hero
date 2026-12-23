@@ -1,0 +1,53 @@
+---
+- name: Configure Apache on node01
+  hosts: node01
+  become: true
+  tasks:
+    - name: Install httpd and php
+      yum:
+        name:
+          - httpd
+          - php
+        state: present
+
+    - name: Ensure custom document root exists
+      file:
+        path: /var/www/html/myroot
+        state: directory
+
+    - name: Change Apache document root
+      replace:
+        path: /etc/httpd/conf/httpd.conf
+        regexp: 'DocumentRoot "/var/www/html"'
+        replace: 'DocumentRoot "/var/www/html/myroot"'
+      notify: restart httpd
+
+    - name: Copy phpinfo.php template to document root
+      template:
+        src: templates/phpinfo.php.j2
+        dest: /var/www/html/myroot/phpinfo.php
+        owner: apache
+        group: apache
+
+    - name: Start and enable httpd
+      service:
+        name: httpd
+        state: started
+        enabled: true
+
+    - name: Open http port 80 in firewalld
+      firewalld:
+        service: http
+        zone: public
+        permanent: true
+        state: enabled
+        immediate: true
+
+  handlers:
+    - name: restart httpd
+      service:
+        name: httpd
+        state: restarted
+
+
+
