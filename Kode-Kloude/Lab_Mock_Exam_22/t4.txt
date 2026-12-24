@@ -1,0 +1,8 @@
+Write a playbook to copy the secret file located at /home/thor/playbooks/secret_file.txt to all remote hosts at location: /root/.secret_file.txt
+
+
+Your playbook must be located at: /home/thor/playbooks/copy_secrets.yml
+
+Use inventory file: /home/thor/playbooks/inventory. The secret file is encrypted, please use the vault password from the script /home/thor/playbooks/get_vault_pass.txt while you execute the playbook.
+
+Note: Validation may take some time depending on the complexity and structure of the playbook.

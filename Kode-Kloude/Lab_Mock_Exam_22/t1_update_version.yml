@@ -1,0 +1,10 @@
+---
+- name: Update AWS CLI to latest version
+  hosts: all
+  become: true
+  tasks:
+    - name: Update awscli to latest version
+      pip:
+        name: awscli
+        state: latest
+        executable: pip3

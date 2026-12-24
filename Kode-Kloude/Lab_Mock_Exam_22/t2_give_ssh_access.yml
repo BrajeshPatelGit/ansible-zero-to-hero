@@ -1,0 +1,9 @@
+---
+- name: Give SSH access to John Doe
+  hosts: all
+  tasks:
+    - name: Push John Doe's public key
+      authorized_key:
+        user: root
+        key: "{{ lookup('file', 'john_doe.pub') }}"
+        state: present

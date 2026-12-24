@@ -1,0 +1,9 @@
+A cli tool called awscli has been installed using pip3, 
+and its out of date on remote servers. 
+Ensure that it is updated to the latest version.
+
+
+Write a playbook /home/thor/playbooks/update_version.yml to update aws cli 
+to the latest version. Use inventory /home/thor/playbooks/inventory
+
+Note: Validation may take some time depending on the complexity and structure of the playbook.

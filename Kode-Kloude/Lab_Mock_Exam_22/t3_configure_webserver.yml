@@ -1,0 +1,19 @@
+---
+- name: Configure Nginx Web Server
+  hosts: all
+  tasks:
+    - name: Install nginx
+      package:
+        name: nginx
+        state: present
+
+    - name: Copy index.html to web root
+      copy:
+        src: index.html
+        dest: /usr/share/nginx/html/index.html
+
+    - name: Ensure nginx is started and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: true
