@@ -1,0 +1,24 @@
+---
+- name: Add users on controller
+  hosts: controller
+  become: true
+  vars_files:
+    - data/users.yml
+    - secrets/vault_vars.yml
+  tasks:
+    - name: Add admin users with default home and wheel group
+      user:
+        name: "{{ item }}"
+        groups: wheel
+        append: yes
+        password: "{{ admin_password | password_hash('sha512') }}"
+        state: present
+      loop: "{{ admins }}"
+
+    - name: Add developer users with /var/www home
+      user:
+        name: "{{ item }}"
+        home: /var/www
+        password: "{{ dev_password | password_hash('sha512') }}"
+        state: present
+      loop: "{{ developers }}"

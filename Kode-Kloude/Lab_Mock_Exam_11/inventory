@@ -1,3 +1,4 @@
-node00 ansible_host=172.20.1.100 ansible_user=root ansible_ssh_pass=Passw0rd
-node01 ansible_host=172.20.1.101 ansible_user=root ansible_ssh_pass=Passw0rd
-node02 ansible_host=172.20.1.102 ansible_user=root ansible_ssh_pass=Passw0rd
+[nodes]
+controller ansible_host=192.168.1.24 ansible_user=bpatel ansible_password=zxcvb ansible_become_password=zxcvb
+target11 ansible_host=192.168.1.25 ansible_user=bpatel ansible_password=zxcvb
+target22 ansible_host=192.168.1.26 ansible_user=bpatel ansible_password=zxcvb

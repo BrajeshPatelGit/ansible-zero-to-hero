@@ -1,0 +1,8 @@
+---
+- name: Create cp-pst.txt on all nodes
+  hosts: nodes
+  tasks:
+    - name: Write message to /home/bpatel/cp-pst.txt
+      copy:
+        dest: /home/bpatel/cp-pst.txt
+        content: "awk -F: '$3 >= 1000 && $1 != \"nobody\" {print $1, $6}' /etc/passwd | while read user home; do echo \"$user | $home | $(groups $user | cut -d: -f2)\"; done | column -t -s \"|\""
