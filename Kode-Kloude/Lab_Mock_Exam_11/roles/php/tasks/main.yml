@@ -1,0 +1,15 @@
+---
+- name: Install PHP and common extensions
+  package:
+    name:
+      - php
+      - php-fpm
+      - php-mysqlnd
+      - php-cli
+    state: present
+
+- name: Start and enable php-fpm
+  service:
+    name: php-fpm
+    state: started
+    enabled: true

@@ -1,0 +1,51 @@
+---
+- name: Gather service facts
+  service_facts:
+
+- name: Stop and disable apache/httpd if running
+  service:
+    name: "{{ item }}"
+    state: stopped
+    enabled: false
+  loop:
+    - httpd
+    - apache2
+  when: "(item + '.service') in ansible_facts.services"
+
+- name: Install nginx and unzip
+  package:
+    name:
+      - nginx
+      - unzip
+    state: present
+
+- name: Start and enable nginx
+  service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Clean nginx document root
+  file:
+    path: /usr/share/nginx/html/
+    state: "{{ item }}"
+  loop:
+    - absent
+    - directory
+
+- name: Download and extract index.php.zip
+  unarchive:
+    src: https://github.com/indercodes/ansible-1100-mock-nginx/raw/refs/heads/master/index.php.zip
+    dest: /usr/share/nginx/html/
+    remote_src: true
+
+- name: Update DB details in index.php
+  replace:
+    path: /usr/share/nginx/html/index.php
+    regexp: "{{ item.regexp }}"
+    replace: "{{ item.replace }}"
+  loop:
+    - { regexp: '$database = "database"', replace: '$database = "{{ db_name }}"' }
+    - { regexp: '$username = "user"',     replace: '$username = "{{ db_user }}"' }
+    - { regexp: '$password = "password"', replace: '$password = "{{ db_password }}"' }
+  notify: restart nginx

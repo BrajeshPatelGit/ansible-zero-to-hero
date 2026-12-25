@@ -1,0 +1,29 @@
+---
+- name: Install MariaDB and PyMySQL
+  package:
+    name:
+      - mariadb-server
+      - mariadb
+      - python3-PyMySQL
+    state: present
+
+- name: Start and enable mariadb
+  service:
+    name: mariadb
+    state: started
+    enabled: true
+
+- name: Create database {{ db_name }}
+  mysql_db:
+    name: "{{ db_name }}"
+    state: present
+    login_unix_socket: /var/lib/mysql/mysql.sock
+
+- name: Create user {{ db_user }} with access to {{ db_name }}
+  mysql_user:
+    name: "{{ db_user }}"
+    password: "{{ db_password }}"
+    priv: "{{ db_name }}.*:ALL"
+    host: localhost
+    state: present
+    login_unix_socket: /var/lib/mysql/mysql.sock

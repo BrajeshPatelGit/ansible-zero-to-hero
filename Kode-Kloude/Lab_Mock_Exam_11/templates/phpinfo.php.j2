@@ -1,3 +1,93 @@
 <?php
-phpinfo();
+$hostname = gethostname();
+$php_version = phpversion();
+$timestamp = date("Y-m-d H:i:s");
+$server_ip = $_SERVER['SERVER_ADDR'];
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | My App</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        .container {
+            text-align: center;
+            padding: 60px 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            max-width: 600px;
+            width: 90%;
+        }
+        .logo { font-size: 60px; margin-bottom: 20px; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; color: #e94560; }
+        .subtitle { font-size: 1rem; color: #a8b2d8; margin-bottom: 40px; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .info-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .info-card .label { font-size: 0.75rem; color: #a8b2d8; text-transform: uppercase; letter-spacing: 1px; }
+        .info-card .value { font-size: 1.1rem; font-weight: 600; margin-top: 5px; color: #e94560; }
+        .status-badge {
+            display: inline-block;
+            background: #00b894;
+            color: #fff;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .footer { margin-top: 30px; font-size: 0.75rem; color: #a8b2d8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🚀</div>
+        <h1>Welcome to My App</h1>
+        <p class="subtitle">Deployed with Ansible | Running on Apache</p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="label">Hostname</div>
+                <div class="value"><?php echo $hostname; ?></div>
+            </div>
+            <div class="info-card">
+                <div class="label">Server IP</div>
+                <div class="value"><?php echo $server_ip; ?></div>
+            </div>
+            <div class="info-card">
+                <div class="label">PHP Version</div>
+                <div class="value"><?php echo $php_version; ?></div>
+            </div>
+            <div class="info-card">
+                <div class="label">Server Time</div>
+                <div class="value"><?php echo $timestamp; ?></div>
+            </div>
+        </div>
+
+        <div class="status-badge">✔ Server Online</div>
+        <div class="footer">Powered by Apache &amp; PHP</div>
+    </div>
+</body>
+</html>

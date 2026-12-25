@@ -1,6 +1,6 @@
 ---
-- name: Configure Apache on node01
-  hosts: node01
+- name: Configure Apache on target11
+  hosts: target11
   become: true
   tasks:
     - name: Install httpd and php
