@@ -6,6 +6,8 @@
 *.exe~
 *.dll
 *.so
+*.pass
+*.pem
 *.dylib
 
 # Test binary, built with `go test -c`
